@@ -1,0 +1,6 @@
+# Python 3.10+. Prompt/chunk utilities import no model dependencies until loading.
+PyMuPDF>=1.24.3,<2
+pytest>=8,<10
+PyYAML>=6,<7
+torch>=2.6,<3
+transformers>=4.50,<5
