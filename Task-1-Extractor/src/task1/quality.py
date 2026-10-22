@@ -10,7 +10,7 @@ import re
 import unicodedata
 
 
-VALIDATION_VERSION = 6
+VALIDATION_VERSION = 7
 ACTIONS = frozenset('ensure restrict audit protect keep set disable enable use limit configure '
                     'remove create retain require prevent avoid run mount encrypt authenticate '
                     'authorize enforce install update verify check review monitor rotate store '
@@ -213,6 +213,15 @@ def _associated(name: str, requirement: str) -> bool:
         return False
     if PREDICATE.search(TECHNICAL.sub('', name)):
         return False  # "secrets are not stored ..." is a clause, not an entity
+    words = re.findall(r"[A-Za-z]+", name)
+    if words and words[0].casefold() in ACTIONS - AMBIGUOUS_ACTIONS:
+        # Instruction lead-ins ending in ':' are deliberately not actionable
+        # requirements, but still cannot serve as entity names. Preserve
+        # standalone uppercase Dockerfile instruction names such as COPY/ADD.
+        if name.rstrip().endswith(':') or (len(words) == 1 and name.strip() not in {'ADD', 'COPY'}):
+            return False
+    if re.match(r'^(?:sudo\s+)?(?:chmod|chown|chgrp)\s+', name, re.I):
+        return False  # a full shell command is not the resource it changes
     if actionable(name):
         # "Audit logs" can be a noun phrase in "Retain audit logs ...".
         # Require that ambiguous phrase locally as an object, not the control's

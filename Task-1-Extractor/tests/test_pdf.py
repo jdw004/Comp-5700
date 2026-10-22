@@ -1,5 +1,6 @@
 """Offline Function 1 tests using real, temporary PyMuPDF documents."""
 from pathlib import Path
+import os
 
 import pymupdf
 import pytest
@@ -103,15 +104,25 @@ def test_empty_or_malformed_pdf_rejected(make_pdf, tmp_path, contents):
         validate_and_extract_pdfs([make_pdf(), bad])
 
 
-def test_unreadable_permission_bits_rejected(make_pdf):
+def test_unreadable_permission_bits_rejected(make_pdf, monkeypatch):
     good = make_pdf("good.pdf")
     unreadable = make_pdf("unreadable.pdf")
-    unreadable.chmod(0)
-    try:
-        with pytest.raises(ExtractionError, match="unreadable"):
-            validate_and_extract_pdfs([good, unreadable])
-    finally:
-        unreadable.chmod(0o600)
+    original_stat = Path.stat
+
+    def without_read_bits(self, *args, **kwargs):
+        result = original_stat(self, *args, **kwargs)
+        if self == unreadable:
+            values = list(result)
+            values[0] &= ~0o444
+            return os.stat_result(values)
+        return result
+
+    # Windows chmod changes the read-only attribute, not POSIX read bits.
+    # Simulate this metadata condition on every platform; the separate open
+    # denial test exercises a real PermissionError from the file access layer.
+    monkeypatch.setattr(Path, "stat", without_read_bits)
+    with pytest.raises(ExtractionError, match="unreadable"):
+        validate_and_extract_pdfs([good, unreadable])
 
 
 def test_open_permission_error_identifies_source(make_pdf, monkeypatch):

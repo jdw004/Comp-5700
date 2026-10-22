@@ -142,7 +142,9 @@ def _extract_chunk(
 def _smaller_chunks(model: GemmaModel, document: Document, chunk: Chunk) -> list[Chunk]:
     """Repartition exactly this source slice, preserving global offsets and pages."""
     size = len(model.tokenizer.encode(chunk.text, add_special_tokens=False))
-    if size <= 256:
+    # Small multi-directive chunks can also loop; permit bounded subdivision
+    # down to 128 tokens while retaining the existing depth and retry limits.
+    if size <= 128:
         return []
     pages = tuple(replace(page, start=max(page.start, chunk.start) - chunk.start,
                           end=min(page.end, chunk.end) - chunk.start,

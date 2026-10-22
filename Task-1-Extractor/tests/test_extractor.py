@@ -667,3 +667,23 @@ def test_resume_rejects_different_quality_policy(model_dependencies, documents, 
     monkeypatch.setattr(checkpoint, 'VALIDATION_VERSION', checkpoint.VALIDATION_VERSION + 1)
     with pytest.raises(ExtractionRunError, match='differ'):
         extract_kdes_with_gemma(documents, resume=True)
+
+
+def test_small_failed_chunk_is_split_without_losing_source(model_dependencies, documents):
+    text = documents[0].text * 3
+    assert 128 < len(model_dependencies.tokenizer.encode(text, add_special_tokens=False)) <= 256
+    sources = [replace(d, text=text, pages=(Page(1, text, 0, len(text)),)) for d in documents]
+    set_responses(model_dependencies, ['bad JSON', 'bad JSON'] + [VALID] * 40)
+    result = extract_kdes_with_gemma(sources, model_config=ModelConfig(max_input_tokens=12288),
+                                    max_recommendations=16)
+    assert result.complete
+    assert sum(r.status == 'invalid' for r in result.records) == 2
+    pieces = [e.chunk for e in result.documents[0].extractions
+              if e.prompt_type == 'zero-shot']
+    assert len(pieces) >= 2
+    end, covered = 0, []
+    for piece in pieces:
+        assert piece.start <= end < piece.end
+        covered.append(piece.text[end-piece.start:])
+        end = piece.end
+    assert ''.join(covered) == text

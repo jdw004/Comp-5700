@@ -1,5 +1,10 @@
 # Task 1 requirement quality and dictionary interface
 
+Current Task 1 status: the completed Windows GPU run, policy-7 reviewed YAMLs,
+492 passing tests, and known omissions are documented in
+[COMPLETED_RUN_REVIEW.md](COMPLETED_RUN_REVIEW.md). The development-run evidence
+below is historical and retains its original results.
+
 ## Requirement acceptance
 
 Policy version 6 recognizes unquoted `sshd` and “SSH daemon” as the same security

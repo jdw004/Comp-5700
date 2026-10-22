@@ -1,5 +1,10 @@
 # Complete v0/v1 extraction run
 
+Current Task 1 status: the completed Windows GPU run, policy-7 reviewed YAMLs,
+492 passing tests, and known omissions are documented in
+[COMPLETED_RUN_REVIEW.md](COMPLETED_RUN_REVIEW.md). The development-run evidence
+below is historical and retains its original results.
+
 This records actual full-document execution attempts. Page-excerpt checks are
 separate evidence and do not satisfy the final-output requirement.
 

@@ -1,0 +1,77 @@
+{
+  "model_id": "google/gemma-3-1b-it",
+  "inference_validation_version": 6,
+  "review_validation_version": 7,
+  "checkpoint_fingerprint": "ec6364fbc9dbf6db619b4c1a072fe470d903944d81ab8f33b8d34444e7d82f19",
+  "model_calls": 1955,
+  "retry_calls": 17,
+  "status_counts": {
+    "valid": 1937,
+    "invalid": 18
+  },
+  "raw_log_sha256": "3a613501dea04e9647b7a76340bd16e3bc6d84bf66cda66bc19fb8a65987ace0",
+  "checkpoint_sha256": "e2ee11b713a9fddd9245c63babf484cc40b194c3e398b88e6beccb56e5825803",
+  "first_invocation_utc": "2026-10-21T23:05:23.567697+00:00",
+  "last_invocation_utc": "2026-10-22T01:06:57.241907+00:00",
+  "documents": [
+    {
+      "filename": "docker-cis-v0.pdf",
+      "sha256": "bb2b41d713c07d7886e6644158d1c92b90ab1c34a642d4596c7d8c064975f54b",
+      "pages": 288,
+      "chunks_per_strategy": 299,
+      "completed_chunk_strategy_combinations": 897,
+      "kdes": 148,
+      "requirement_associations": 186,
+      "distinct_requirements": 117,
+      "assessed_titles_in_source": 117,
+      "assessed_titles_in_yaml": 104,
+      "unrepresented_assessed_titles": [
+        "1.1.1 Ensure a separate partition for containers has been created (Manual)",
+        "1.1.12 Ensure auditing is configured for Docker files and directories - /etc/containerd/config.toml (Automated)",
+        "1.1.13 Ensure auditing is configured for Docker files and directories - /etc/sysconfig/docker (Automated)",
+        "1.1.14 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd (Automated)",
+        "1.1.15 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim (Manual)",
+        "1.1.16 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim-runc-v1 (Manual)",
+        "1.1.6 Ensure auditing is configured for Docker files and directories - /etc/docker (Automated)",
+        "1.1.7 Ensure auditing is configured for Docker files and directories - docker.service (Automated)",
+        "2.10 Ensure the default cgroup usage has been confirmed (Manual)",
+        "2.2 Ensure network traffic is restricted between containers on the default bridge (Manual)",
+        "4.10 Ensure secrets are not stored in Dockerfiles (Manual)",
+        "7.2 Ensure that swarm services are bound to a specific host interface (Manual)",
+        "7.9 Ensure that management plane traffic is separated from data plane traffic (Manual)"
+      ],
+      "yaml_sha256": "3707e6ac7169c63ac4e35d942790dd495ea87eab0aa046253bcfe231e5a9ca17"
+    },
+    {
+      "filename": "docker-cis-v1.pdf",
+      "sha256": "050e076415f7e2a81c48853f26f42fd24eab0dd40fe1a756f5e7e8639d09ee24",
+      "pages": 293,
+      "chunks_per_strategy": 346,
+      "completed_chunk_strategy_combinations": 1038,
+      "kdes": 158,
+      "requirement_associations": 207,
+      "distinct_requirements": 133,
+      "assessed_titles_in_source": 117,
+      "assessed_titles_in_yaml": 111,
+      "unrepresented_assessed_titles": [
+        "1.1.12 Ensure auditing is configured for Docker files and directories - /etc/containerd/config.toml (Automated)",
+        "1.1.13 Ensure auditing is configured for Docker files and directories - /etc/sysconfig/docker (Automated)",
+        "1.1.14 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd (Automated)",
+        "1.1.15 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim (Automated)",
+        "1.1.7 Ensure auditing is configured for Docker files and directories - docker.service (Automated)",
+        "2.2 Ensure network traffic is restricted between containers on the default bridge (Manual)"
+      ],
+      "yaml_sha256": "13b8e72d3cae2e44d75ad948cac0765bf8e2f9d54d82276f39ef5dbc6add44b4"
+    }
+  ],
+  "limitations": [
+    "Assessed-title coverage is an automatic proxy, not semantic recall or a grading guarantee.",
+    "All raw responses are retained; reviewed YAML is postprocessing of saved Gemma responses, not new inference.",
+    "Names are merged only by normalized spelling; synonymous names may remain separate.",
+    "Some legitimate directives are omitted by the model or conservative source validation."
+  ],
+  "exported_yaml": [
+    "docker-cis-v0-kdes.yaml",
+    "docker-cis-v1-kdes.yaml"
+  ]
+}

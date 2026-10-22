@@ -1,9 +1,26 @@
 # Task 1: Docker CIS extractor
 
 This directory contains Task 1 only. From the repository root, run
-`cd Task-1-Extractor` before using the commands below. The project's existing
-root `.venv` was left in place; if you use it, activate `../.venv/bin/activate`
-from here. The existing Homebrew `python3` installation continues to work.
+`cd Task-1-Extractor` before using the commands below. On this Windows computer,
+use `..\.venv\Scripts\python.exe` or the GPU launcher described below.
+
+## Completed Task 1 deliverables
+
+The complete v0/v1 Gemma run finished on October 21, 2026 using an RTX 3070.
+The reviewed deliverables are in [submission/v0-v1](submission/v0-v1/README.md):
+
+- [v0 YAML](submission/v0-v1/docker-cis-v0-kdes.yaml): 148 KDEs, 186 requirement associations.
+- [v1 YAML](submission/v0-v1/docker-cis-v1-kdes.yaml): 158 KDEs, 207 requirement associations.
+- [Unchanged TEXT model log](submission/v0-v1/llm_outputs.txt): all 1,955 real calls.
+- [Review evidence](submission/v0-v1/review.json): hashes, completed passes, title coverage, and omissions.
+- [PROMPT.md](PROMPT.md): all three exact executable prompt templates.
+
+All six required functions and their tests are mapped in the table below.
+The complete offline suite passes **492 tests on Windows**, without exclusions.
+The YAML review rejects copied instruction lead-ins, bare instruction verbs,
+and shell commands used as KDE names. It reuses the original model responses;
+it does not claim new inference or perfect extraction recall. See the
+[completed-run review](docs/COMPLETED_RUN_REVIEW.md) before using these results.
 
 This Python application takes exactly two Docker CIS Benchmark PDFs and extracts
 key data elements (KDEs) and their security requirements using the local
@@ -66,20 +83,12 @@ switches checkpoints or supplies substitute extraction results.
 
 ## Run the application
 
-The existing local submission run can be resumed from this directory with:
-
-```bash
-caffeinate -i -s python3 -u -m src.task1 docker-cis-v0.pdf docker-cis-v1.pdf \
-  --output-dir outputs/submission-v0-v1 --local-files-only --resume \
-  --chunk-size-tokens 3600 --max-recommendations-per-chunk 16 \
-  --max-input-tokens 12288 --max-new-tokens 3072
-```
-
-Its checkpoint was migrated for the directory move after verifying the original
-inputs and chunk plan. The saved invocation records and TEXT log are unchanged.
-`caffeinate` is built into macOS; keep the Mac plugged in with its lid open.
-This local checkpoint is ignored by Git. A fresh clone should start a new run
-without `--resume`.
+The completed Windows run is exported in `submission/v0-v1/`. Its original
+local checkpoint remains in `outputs/windows-gpu-v0-v1/`; it is not required to
+read the submission. Use a fresh output directory for another complete run.
+Checkpoint fingerprints bind the validation policy as well as prompts/settings;
+the reviewed policy 7 requires a fresh run, rather than resuming the policy-6
+inference checkpoint. The review script replays existing responses explicitly.
 
 Run from `Task-1-Extractor/` with your Python environment available:
 
@@ -137,15 +146,6 @@ with `--resume`. Completed valid calls are reused; failed calls are rerun with
 one bounded retry. Inputs, settings, prompt templates and chunk plans must match.
 A changed prompt or configuration requires a fresh output directory. Checkpoints
 are validated against the retained TEXT log and responses are parsed again.
-
-The original failed run predates checkpoints and uses older prompts, so start the
-fixed version in a fresh directory:
-
-```bash
-python3 -m src.task1 docker-cis-v0.pdf docker-cis-v1.pdf --output-dir outputs/fixed --local-files-only
-# Only after a failed/interrupted run, repeat with --resume:
-python3 -m src.task1 docker-cis-v0.pdf docker-cis-v1.pdf --output-dir outputs/fixed --local-files-only --resume
-```
 
 ## Inputs and processing
 
@@ -366,72 +366,56 @@ Output publication requires a filesystem supporting hard links. An abrupt OS or
 process termination during publication can leave a partial pair. Logs retain
 full input prompts and responses, so they can be large for long benchmarks.
 
-### Verification in the development environment
+### Historical development verification
 
-See [the final verification report](docs/FINAL_VERIFICATION.md) for the exact
-commands, genuine smoke-test attempt, input fingerprints, and Task 1 rubric audit.
+Earlier macOS run attempts, excerpt benchmarks, and quality investigations are
+preserved in [FINAL_VERIFICATION.md](docs/FINAL_VERIFICATION.md),
+[EXTRACTION_RUN_REVIEW.md](docs/EXTRACTION_RUN_REVIEW.md), and
+[ACCURACY_REVIEW.md](docs/ACCURACY_REVIEW.md). They describe historical results.
+The [completed Windows run](docs/COMPLETED_RUN_REVIEW.md) supersedes their
+pending-run status; the original evidence has not been rewritten.
 
-The dependencies are installed in Homebrew Python 3.11.7. After the accuracy,
-quality and dictionary-interface fixes, `python3 -m pytest -q` reports
-**485 passed, 5 warnings**. The warnings are PyMuPDF/SWIG deprecation notices, not test failures.
-This includes the previously blocked PDF and CLI pipeline tests. Model inference
-is mocked in the unit tests; no model weights are downloaded by them.
+## Windows GPU run (this computer)
 
-The [real chunk-size comparison](docs/CHUNK_BENCHMARK.md) tested larger chunks
-with all three prompts. Faster dense-case runs lost requirement coverage; no
-larger configuration was adopted. Complete two-PDF outputs remain outstanding.
+The repository-root `.venv` uses Python 3.12 and CUDA-enabled PyTorch 2.10.0
+(CUDA 12.8). It was created using the Python runtime bundled with Codex, so keep
+that runtime installed. The RTX 3070 is the intended device. Activation is not
+required when using the explicit executable or launcher below.
 
-Real PDF validation/extraction also succeeded for v0/v1 (288 and 293 pages,
-respectively) and v0/v0. Page offsets reconstructed the entire extracted text.
-PROMPT.md still matches the executable templates exactly.
+From the repository root, authenticate after accepting access for
+`google/gemma-3-1b-it` on Hugging Face:
 
-The installed packages are under `/opt/homebrew/lib/python3.11/site-packages`,
-not the project's `.venv`. These separate command runs do not retain shell
-activation. Use `python3` for the current installation; for a separately populated
-virtual environment, call `.venv/bin/python` explicitly instead of relying on
-activation carrying across commands.
+```powershell
+.\.venv\Scripts\hf.exe auth login
+```
 
-The first real extraction has now loaded `google/gemma-3-1b-it` on MPS and
-completed 95 zero-shot chunks of v0. It stopped at chunk 96 when both attempts
-reached the 1,024-token response limit. The original `outputs/llm_outputs.txt`
-contains all 100 invocations. No final YAML files were published, and the other
-prompt strategies and v1 were not reached. See the
-[real extraction review](docs/EXTRACTION_RUN_REVIEW.md) for counts and concrete
-quality findings. All-strategy execution on both complete PDFs and final KDE
-accuracy remain unverified; passing unit tests does not establish them.
+From `Task-1-Extractor`, run the full v0/v1 extraction:
 
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run-gpu.ps1
+```
 
-Earlier execution fixes passed a real CPU regression covering the formerly failed
-section: 14 smaller chunks across all three methods, 42 validated combinations
-and 46 actual calls. A separate real pipeline run on v0 page 13 and v1 page 16
-produced two YAML files and a complete seven-invocation log (one retry). After
-placeholder filtering, checkpoint resume reused all six successes and produced
-reviewed YAMLs with three KDEs each in `.cache/verification/two-page-reviewed/`.
-These are explicitly **page excerpts**, not completed full-benchmark outputs.
-Those historical reviewed YAMLs used the older substring-only checks and contain
-the audit explanation reported in the subsequent quality review. They have not
-been rewritten or presented as passing the new acceptance policy.
+The launcher forces CUDA, stores model weights in `.cache/huggingface`, and uses
+the default chunk/generation settings. Outputs go to
+`outputs/windows-gpu-v0-v1`. For a new run interrupted under the same code/settings, reuse completed calls:
 
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run-gpu.ps1 -Resume
+```
 
-The quality/interface update supersedes the earlier substring-only acceptance
-checks above. Explanations such as “This should return whether the configured
-root directory is a mount point.” and fragments such as `root:root (Manual)` are
-now rejected, as are complete instruction sentences used as KDE names. See
-[quality validation and dictionary access](docs/QUALITY_VALIDATION.md).
-Use a fresh output directory: prompts and checkpoint policy fingerprints changed.
-The follow-up cases now retain numeric endings and valid names such as `Audit
-logs`, preserve visible qualifications across page boundaries, and reject
-uncertain page tails. A real CPU run on v0 page 124 and v1 page 127 completed all
-six document/strategy invocations. Its two YAMLs matched the returned dictionaries
-and were revalidated after the final fixes; see the linked quality report.
-The original failed-run log remains unchanged. The full v0/v1 extraction and
-semantic quality review remain outstanding; conservative rejection can also
-discard legitimate aliases or unusual wording.
+Use `-Pdf1`, `-Pdf2`, and `-OutputDirectory` for another pair or a fresh run.
+A completed run already has final YAML files; choose another output directory
+to run it again. Keep the computer awake while extraction is running.
 
-The latest [accuracy and omissions review](docs/ACCURACY_REVIEW.md) audits all
-146 calls in the interrupted full run and its section reruns against the complete
-source PDFs. It recovers five previously rejected valid associations and rejects
-four sentence-shaped KDE names. Source coverage checks using the real tokenizer
-include all 117 assessed recommendation titles in each PDF. These are source
-coverage checks, not a claim that Gemma extracted every recommendation. No
-packages were installed during this review.
+To recreate the CUDA environment with a normal Python 3.12 installation, run from
+the repository root:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+.\.venv\Scripts\python.exe -m pip install -r Task-1-Extractor/requirements.txt
+```
+
+The exact packages used for the completed run are recorded in
+[requirements-windows-gpu.txt](requirements-windows-gpu.txt). Install the CUDA
+PyTorch wheel first as above, then use that file for the remaining pinned packages.

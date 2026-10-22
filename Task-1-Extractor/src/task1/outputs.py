@@ -1,5 +1,6 @@
 """Validated YAML publication and append-only, verbatim invocation TEXT logs."""
 from collections.abc import Iterable, Sequence
+import errno
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -34,7 +35,18 @@ def ensure_yaml_destinations_available(paths: Sequence[Path]) -> None:
     """Do not overwrite results from an earlier execution or other user files."""
     for path in paths:
         try:
-            exists = path.exists() or path.is_symlink()
+            if os.name == "nt" and len(path.name.encode("utf-16-le")) // 2 > 255:
+                raise OSError(errno.ENAMETOOLONG, "Filename exceeds the Windows component limit")
+            # exists() treats some Windows errors (including overlong names) as
+            # missing files. lstat() also detects dangling symlinks and retains
+            # meaningful filesystem errors before model loading.
+            try:
+                path.lstat()
+                exists = True
+            except FileNotFoundError as exc:
+                if getattr(exc, "winerror", None) not in (None, 2, 3):
+                    raise
+                exists = False
         except OSError as exc:
             raise OutputError(f"Cannot inspect output destination {path.name[:120]!r}: {exc.strerror}") from exc
         if exists:

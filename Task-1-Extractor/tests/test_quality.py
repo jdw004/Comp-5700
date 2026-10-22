@@ -409,3 +409,24 @@ def test_apparmor_case_variants_match_the_same_product(name):
 def test_apparmor_case_normalization_does_not_accept_unrelated_associations(name):
     requirement = '5.2 Ensure that, if applicable, an AppArmor Profile is enabled (Manual)'
     assert RequirementValidator(requirement).assess(name, requirement).requirement is None
+
+
+@pytest.mark.parametrize('name,requirement', [
+    ('Add the line below to the /etc/audit/audit.rules file:',
+     'Add the line below to the /etc/audit/audit.rules file: -w /usr/bin/containerd -k docker'),
+    ('Ensure', '3.1 Ensure that Docker socket permissions are restricted.'),
+    ('chmod 644 /etc/default/docker', 'Run chmod 644 /etc/default/docker.'),
+])
+def test_instruction_lead_ins_and_shell_commands_are_not_kde_names(name, requirement):
+    assert RequirementValidator(requirement).assess(name, requirement).requirement is None
+
+
+@pytest.mark.parametrize('name', ['ADD', 'COPY'])
+def test_uppercase_dockerfile_instruction_names_remain_valid_entities(name):
+    requirement = '4.9 Ensure that COPY is used instead of ADD in Dockerfiles (Manual)'
+    assert RequirementValidator(requirement).assess(name, requirement).requirement == requirement
+
+
+def test_action_shaped_adjective_in_resource_name_is_not_an_instruction():
+    requirement = '1.1 Ensure secure shell access is restricted.'
+    assert RequirementValidator(requirement).assess('Secure shell', requirement).requirement == requirement

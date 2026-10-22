@@ -1,5 +1,10 @@
 # Task 1 final verification
 
+Current Task 1 status: the completed Windows GPU run, policy-7 reviewed YAMLs,
+492 passing tests, and known omissions are documented in
+[COMPLETED_RUN_REVIEW.md](COMPLETED_RUN_REVIEW.md). The development-run evidence
+below is historical and retains its original results.
+
 ## Latest status: source accuracy and omission review
 
 The full suite passes **485 tests**, with five PyMuPDF/SWIG deprecation warnings.
