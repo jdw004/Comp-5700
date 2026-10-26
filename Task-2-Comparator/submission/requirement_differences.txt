@@ -1,0 +1,123 @@
+/etc/default/docker file ownership,3.19 Ensure that the /etc/default/docker file ownership is set to root:root (Manual)
+Administrators,Enabling the --read-only option at a container's runtime should be used by administrators to force a container's executable processes to only write container data to explicit storage locations during its lifetime.
+Audit,1.1.16 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim-runc-v1 (Manual)
+Audit,1.1.17 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim-runc-v2 (Manual)
+Audit,Audit /usr/bin/containerd-shim-runc-v2 if applicable.
+Auditing,1.1.10 Ensure auditing is configured for Docker files and directories - /etc/default/docker (Automated)
+Auditing,1.1.17 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim-runc-v2 (Automated)
+Auditing,1.1.18 Ensure auditing is configured for Docker files and directories - /usr/bin/runc (Automated)
+Auditing,1.1.3 Ensure auditing is configured for the Docker daemon (Automated)
+Auditing,1.1.5 Ensure auditing is configured for Docker files and directories - /var/lib/docker (Manual)
+Auditing,1.1.6 Ensure auditing is configured for Docker files and directories - /etc/docker (Automated)
+Auditing,1.1.8 Ensure auditing is configured for Docker files and directories - containerd.sock (Automated)
+CPU priority,You should manage the CPU runtime between your containers dependent on their priority within your organization. To do so start the container using the --cpu-shares argument. For example, you could run a container as below: docker run -d --cpu-shares 512 centos sleep 1000
+Centralized and Remote Logging,2.13 Ensure centralized and remote logging is configured (Manual)
+Container Root Filesystem,5.13 Ensure that the container's root filesystem is mounted as read only (Manual)
+Container Root Filesystem,The container's root filesystem should be treated as a 'golden image' by using Docker run's --read-only option.
+Containers,1.1.1 Ensure a separate partition for containers has been created (Manual)
+Containers,2.14 Ensure containers are restricted from acquiring new privileges (Manual)
+Containers base images,4.2 Ensure that containers use only trusted base images (Manual)
+Docker Daemon,1.1.2 Ensure only trusted users are allowed to control Docker daemon (Manual)
+Docker Daemon,1.1.3 Ensure auditing is configured for the Docker daemon (Automated)
+Docker Daemon,2.1 Run the Docker daemon as a non-root user, if possible (Manual)
+Docker Daemon,2.7 Ensure TLS authentication for Docker daemon is configured (Manual)
+Docker Daemon User,2.1 Run the Docker daemon as a non-root user, if possible (Manual)
+Docker client commands,2.12 Ensure that authorization for Docker client commands is enabled (Manual)
+Docker command,5.28 Ensure that Docker commands always make use of the latest version of their image (Manual)
+Docker daemon,1.1.3 Ensure auditing is configured for the Docker daemon (Automated)
+Docker daemon,2.1 Run the Docker daemon as a non-root user, if possible (Manual)
+Docker daemon,2.7 Ensure TLS authentication for Docker daemon is configured (Manual)
+Docker daemon auditing,Audit all Docker daemon activities.
+Docker daemon json,1.1.11 Ensure auditing is configured for Docker files and directories - /etc/docker/daemon.json (Automated)
+Docker daemon json,Add the line below to the /etc/audit/audit.rules file: -w /etc/docker/daemon.json -k docker
+Docker daemon json,Audit /etc/docker/daemon.json, if applicable.
+Docker files and directories,1.1.5 Ensure auditing is configured for Docker files and directories - /var/lib/docker (Manual) 23
+Docker files and directories,1.1.9 Ensure auditing is configured for Docker files and directories - docker.sock (Automated)
+Docker files and directories,1.1.9 Ensure auditing is configured for Docker files and directories - docker.socket (Automated)
+Docker server certificate key file,3.14 Ensure that the Docker server certificate key file permissions are set to 400 (Manual) . 120
+Docker socket,You should verify that the Docker socket file has permissions of 660 or are configured more restrictively.
+Docker socket,You should verify that the Docker socket file is owned by root and group owned by docker.
+Docker swarm overlay network,7.3 Ensure that all Docker swarm overlay networks are encrypted (Manual)
+Hardened Container Host,1.2.1 Ensure the container host has been Hardened (Manual)
+Host Devices,5.18 Ensure that host devices are not directly exposed to containers (Manual)
+Host UTS namespace,5.21 Ensure that the host's UTS namespace is not shared (Manual)
+Host's process namespace,5.16 Ensure that the host's process namespace is not shared (Manual)
+Incoming traffic,5.14 Ensure that incoming container traffic is bound to a specific host interface (Manual)
+Live Restore,2.15 Ensure live restore is enabled (Manual)
+Memory Settings,Verify the memory settings by using the command below: docker inspect --format='{{ .Id }}: Memory={{.HostConfig.Memory}} KernelMemory={{.HostConfig.KernelMemory}} Swap={{.HostConfig.MemorySwap}}' <CONTAINER ID>
+Memory usage,5.11 Ensure that the memory usage for containers is limited (Manual)
+Memory usage for containers,5.11 Ensure that the memory usage for containers is limited (Manual)
+Packages,4.11 Ensure only verified packages are installed (Manual)
+Permissions of TLS CA certificate file,3.10 Ensure that TLS CA certificate file permissions are set to 444 or more restrictively (Manual)
+Privileged ports,5.8 Ensure privileged ports are not mapped within containers (Manual)
+ReadonlyRootfs,5.13 Ensure that the container's root filesystem is mounted as read only (Manual)
+Root filesystem,5.13 Ensure that the container's root filesystem is mounted as read only (Manual)
+SSHd,5.7 Ensure sshd is not run within containers (Manual)
+SWARM MODE,5.1 Ensure swarm mode is not Enabled, if not needed (Manual)
+Secrets,4.10 Ensure secrets are not stored in Dockerfiles (Manual)
+Setuid and Setgid Permissions,4.8 Ensure setuid and setgid permissions are removed (Manual)
+Setuid and setgid permissions,4.8 Ensure setuid and setgid permissions are removed (Manual)
+Signed artifacts validated,4.12 Ensure all signed artifacts are validated (Manual)
+Swarm Mode,5.1 Ensure swarm mode is not Enabled, if not needed (Manual)
+TLS CA certificate file,3.10 Ensure that TLS CA certificate file permissions are set to 444 or more restrictively (Manual)
+UTS Namespace,5.21 Ensure that the host's UTS namespace is not shared (Manual)
+UTS namespace,5.21 Ensure that the host's UTS namespace is not shared (Manual)
+Ulimits,2.8 Ensure the default ulimit is configured appropriately (Manual)
+Update Instructions,4.7 Ensure update instructions are not used alone in Dockerfiles (Manual)
+Update Instructions,You should not use OS package manager update instructions such as apt-get update or yum update either alone or in a single line in any Dockerfiles used to generate images under review.
+Update instructions,4.7 Ensure update instructions are not used alone in Dockerfiles (Manual)
+Userland Proxy,2.16 Ensure Userland Proxy is Disabled (Manual)
+auditing,1.1.10 Ensure auditing is configured for Docker files and directories - /etc/default/docker (Automated)
+auditing,1.1.17 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim-runc-v2 (Manual)
+auditing,1.1.18 Ensure auditing is configured for Docker files and directories - /usr/bin/runc (Manual)
+auditing,1.1.3 Ensure auditing is configured for the Docker daemon (Automated)
+auditing,1.1.4 Ensure auditing is configured for Docker files and directories - /run/containerd (Automated)
+auditing,1.1.5 Ensure auditing is configured for Docker files and directories - /var/lib/docker (Manual)
+aufs,2.6 Ensure aufs storage driver is not used (Manual)
+authorization for Docker client commands,You should use native Docker authorization plugins or a third party authorization mechanism with the Docker daemon to manage access to Docker client commands.
+centralized and remote logging,2.13 Ensure centralized and remote logging is configured (Manual)
+cgroup Usage,2.10 Ensure the default cgroup usage has been confirmed (Manual)
+cgroup Usage,5.25 Ensure that cgroup usage is confirmed (Manual)
+cgroup limit,5.29 Ensure that the PIDs cgroup limit is used (Manual)
+cgroup usage,5.25 Ensure that cgroup usage is confirmed (Manual)
+container,5.32 Ensure that the Docker socket is not mounted inside any containers (Manual)
+container,The SSH daemon should not be running within the container.
+container root filesystem,5.13 Ensure that the container's root filesystem is mounted as read only (Manual)
+container root filesystem,The container's root filesystem should be treated as a 'golden image' by using Docker run's --read-only option.
+containers,2.14 Ensure containers are restricted from acquiring new privileges (Manual)
+daemon-wide custom seccomp profile,2.17 Ensure that a daemon-wide custom seccomp profile is applied if appropriate (Manual) . 89
+daemon.json,3.18 Ensure that daemon.json file permissions are set to 644 or more restrictive (Manual) .. 128
+daemon.json,If the daemon.json file is present, you should execute the command below: chown root:root /etc/docker/daemon.json
+default cgroup usage,2.10 Ensure the default cgroup usage has been confirmed (Manual)
+docker bridge,5.30 Ensure that Docker's default bridge "docker0" is not used (Manual)
+docker dirs,1.1.5 Ensure auditing is configured for Docker files and directories - /var/lib/docker (Manual)
+docker exec,5.23 Ensure that docker exec commands are not used with the privileged option (Manual) . 213
+docker exec,5.24 Ensure that docker exec commands are not used with the user=root option (Manual) . 215
+docker exec commands,5.23 Ensure that docker exec commands are not used with the privileged option (Manual)
+docker exec commands,5.23 Ensure that docker exec commands are not used with the privileged option (Manual) . 213
+docker files,1.1.4 Ensure auditing is configured for Docker files and directories - /run/containerd (Automated)
+docker files,1.1.4 Ensure auditing is configured for Docker files and directories - /run/containerd (Manual)
+docker files,1.1.5 Ensure auditing is configured for Docker files and directories - /var/lib/docker (Manual)
+docker secrets,7.4 Ensure that Docker's secret management commands are used for managing secrets in a swarm cluster (Manual)
+docker.service file permissions,You should verify that the docker.service file permissions are either set to 644 or to a more restrictive value.
+docker.socket file,3.4 Ensure that docker.socket file permissions are set to 644 or more restrictive (Automated)
+docker.socket file permissions,3.4 Ensure that docker.socket file permissions are set to 644 or more restrictive (Automated)
+docker0,5.30 Ensure that Docker's default bridge "docker0" is not used (Manual)
+host,5.31 Ensure that the host's user namespaces are not shared (Manual)
+host devices,5.18 Ensure that host devices are not directly exposed to containers (Manual)
+host's UTS namespace,5.21 Ensure that the host's UTS namespace is not shared (Manual)
+host's process namespace,5.16 Ensure that the host's process namespace is not shared (Manual)
+live restore,2.15 Ensure live restore is enabled (Manual)
+management plane traffic,7.9 Ensure that management plane traffic is separated from data plane traffic (Manual)
+manager nodes,7.1 Ensure that the minimum number of manager nodes have been created in a swarm (Manual)
+memory usage,5.11 Ensure that the memory usage for containers is limited (Manual)
+ports,5.9 Ensure that only needed ports are open on the container (Manual)
+privileged containers,5.8 Ensure privileged ports are not mapped within containers (Manual)
+privileged ports,5.8 Ensure privileged ports are not mapped within containers (Manual)
+process namespace,5.16 Ensure that the host's process namespace is not shared (Manual)
+root filesystem,5.13 Ensure that the container's root filesystem is mounted as read only (Manual)
+sshd,5.7 Ensure sshd is not run within containers (Manual)
+swarm services,7.2 Ensure that swarm services are bound to a specific host interface (Manual)
+sysconfig,3.21 Ensure that the /etc/sysconfig/docker file permissions are set to 644 or more restrictively (Manual)
+user=root,5.24 Ensure that docker exec commands are not used with the user=root option (Manual)
+userland proxy,2.16 Ensure Userland Proxy is Disabled (Manual)

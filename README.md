@@ -5,6 +5,7 @@ Each task lives in its own directory with its code, tests, inputs, and documenta
 | Task | Location | Status |
 | --- | --- | --- |
 | Task 1: Extractor | [Task-1-Extractor](Task-1-Extractor/README.md) | Complete v0/v1 GPU run; reviewed YAMLs, model log, and 492 passing tests. |
+| Task 2: Comparator | [Task-2-Comparator](Task-2-Comparator/README.md) | Name and requirement diffs of the v0/v1 YAMLs, with 3 passing tests. |
 
 The remaining tasks can be added alongside `Task-1-Extractor/` when their implementation begins.
 
