@@ -138,7 +138,6 @@ Please create the binary using [PyInstaller](https://pyinstaller.org/en/stable/)
 ## Deadline 
 
 - Dec 01, 2026, 11:59 PM CST
-- Submission Form: https://forms.office.com/r/fMQeqiUbK3 
 
 ## Rubric 
 
