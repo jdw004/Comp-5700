@@ -43,6 +43,23 @@ generation settings, and checkpoint resume instructions. Completed Task 1
 outputs are tracked in [Task-1-Extractor/submission/v0-v1](Task-1-Extractor/submission/v0-v1/README.md),
 including both reviewed YAMLs and the unchanged TEXT model log.
 
+## Run Task 2
+
+From the repository root, compare the reviewed Task-1 v0/v1 YAML files:
+
+```bash
+python3 -m pip install "PyYAML>=6,<7"
+python3 Task-2-Comparator/comparator.py
+```
+
+Task 2 writes [name_differences.txt](Task-2-Comparator/submission/name_differences.txt)
+and [requirement_differences.txt](Task-2-Comparator/submission/requirement_differences.txt).
+These are the default inputs for Task 3. To compare another pair, supply two YAML
+paths after `comparator.py`.
+
+See the [Task 2 README](Task-2-Comparator/README.md) for the three functions,
+comparison behavior, output formats, and test command.
+
 ## Run Task 3
 
 ```bash
