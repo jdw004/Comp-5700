@@ -1,4 +1,6 @@
 .venv/
+.tools/
+Task-3-Executor/dockerfiles.zip
 __pycache__/
 .pytest_cache/
 *.py[cod]

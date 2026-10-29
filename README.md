@@ -6,13 +6,16 @@ Each task lives in its own directory with its code, tests, inputs, and documenta
 | --- | --- | --- |
 | Task 1: Extractor | [Task-1-Extractor](Task-1-Extractor/README.md) | Complete v0/v1 GPU run; reviewed YAMLs, model log, and 492 passing tests. |
 | Task 2: Comparator | [Task-2-Comparator](Task-2-Comparator/README.md) | Name and requirement diffs of the v0/v1 YAMLs, with 3 passing tests. |
+| Task 3: Executor | [Task-3-Executor](Task-3-Executor/README.md) | Full archive processed: 397,567 Dockerfiles, 147,588 findings, CSV and error report; 4 passing tests. |
 
-The remaining tasks can be added alongside `Task-1-Extractor/` when their implementation begins.
+Each completed implementation and its submission files live in the corresponding task folder.
 
 ```text
 Comp-5700/
 ├── README.md
 ├── pytest.ini
+├── Task-2-Comparator/  # TEXT difference reports
+├── Task-3-Executor/    # Hadolint executor, tests, and CSV output
 └── Task-1-Extractor/
     ├── README.md
     ├── PROMPT.md
@@ -39,6 +42,18 @@ See the [Task 1 README](Task-1-Extractor/README.md) for dependencies, Gemma acce
 generation settings, and checkpoint resume instructions. Completed Task 1
 outputs are tracked in [Task-1-Extractor/submission/v0-v1](Task-1-Extractor/submission/v0-v1/README.md),
 including both reviewed YAMLs and the unchanged TEXT model log.
+
+## Run Task 3
+
+```bash
+python3 -m pip install -r Task-3-Executor/requirements.txt
+python3 Task-3-Executor/executor.py /path/to/dockerfiles.zip
+```
+
+See the [Task 3 README](Task-3-Executor/README.md) for Hadolint installation,
+mapping coverage, registry policy, and CSV format. The executor extracts into a
+temporary folder and removes it automatically. Completed results are in
+[Task-3-Executor/submission](Task-3-Executor/submission/scan_results.csv).
 
 ## Run tests
 

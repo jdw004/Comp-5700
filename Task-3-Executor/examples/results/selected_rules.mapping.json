@@ -1,0 +1,998 @@
+{
+  "hadolint_version": "2.15.1",
+  "differences": [
+    {
+      "source": "names",
+      "difference": "/etc/default/docker file ownership",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Administrators",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Auditing",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Centralized and Remote Logging",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Container Root Filesystem",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Containers",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Containers base images",
+      "rules": [
+        "DL3026"
+      ]
+    },
+    {
+      "source": "names",
+      "difference": "Docker Daemon",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Docker Daemon User",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Docker client commands",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Docker command",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Docker daemon",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Docker swarm overlay network",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Hardened Container Host",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Host Devices",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Host UTS namespace",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Host's process namespace",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Incoming traffic",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Live Restore",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Memory Settings",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Memory usage",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Memory usage for containers",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Packages",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Permissions of TLS CA certificate file",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Privileged ports",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "ReadonlyRootfs",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Root filesystem",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "SSHd",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "SWARM MODE",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Secrets",
+      "rules": [
+        "DL3064"
+      ]
+    },
+    {
+      "source": "names",
+      "difference": "Setuid and Setgid Permissions",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Setuid and setgid permissions",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Signed artifacts validated",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Swarm Mode",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "UTS Namespace",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "UTS namespace",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Ulimits",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "Update Instructions",
+      "rules": [
+        "DL3009"
+      ]
+    },
+    {
+      "source": "names",
+      "difference": "Update instructions",
+      "rules": [
+        "DL3009"
+      ]
+    },
+    {
+      "source": "names",
+      "difference": "Userland Proxy",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "auditing",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "aufs",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "centralized and remote logging",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "cgroup Usage",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "cgroup limit",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "cgroup usage",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "container root filesystem",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "containers",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "default cgroup usage",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "docker bridge",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "docker dirs",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "docker secrets",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "docker.socket file",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "docker.socket file permissions",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "docker0",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "host",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "host devices",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "host's UTS namespace",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "host's process namespace",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "live restore",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "management plane traffic",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "manager nodes",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "memory usage",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "ports",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "privileged ports",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "process namespace",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "root filesystem",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "sshd",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "swarm services",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "sysconfig",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "user=root",
+      "rules": []
+    },
+    {
+      "source": "names",
+      "difference": "userland proxy",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "/etc/default/docker file ownership,3.19 Ensure that the /etc/default/docker file ownership is set to root:root (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Administrators,Enabling the --read-only option at a container's runtime should be used by administrators to force a container's executable processes to only write container data to explicit storage locations during its lifetime.",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Audit,1.1.16 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim-runc-v1 (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Audit,1.1.17 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim-runc-v2 (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Audit,Audit /usr/bin/containerd-shim-runc-v2 if applicable.",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Auditing,1.1.10 Ensure auditing is configured for Docker files and directories - /etc/default/docker (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Auditing,1.1.17 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim-runc-v2 (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Auditing,1.1.18 Ensure auditing is configured for Docker files and directories - /usr/bin/runc (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Auditing,1.1.3 Ensure auditing is configured for the Docker daemon (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Auditing,1.1.5 Ensure auditing is configured for Docker files and directories - /var/lib/docker (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Auditing,1.1.6 Ensure auditing is configured for Docker files and directories - /etc/docker (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Auditing,1.1.8 Ensure auditing is configured for Docker files and directories - containerd.sock (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "CPU priority,You should manage the CPU runtime between your containers dependent on their priority within your organization. To do so start the container using the --cpu-shares argument. For example, you could run a container as below: docker run -d --cpu-shares 512 centos sleep 1000",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Centralized and Remote Logging,2.13 Ensure centralized and remote logging is configured (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Container Root Filesystem,5.13 Ensure that the container's root filesystem is mounted as read only (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Container Root Filesystem,The container's root filesystem should be treated as a 'golden image' by using Docker run's --read-only option.",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Containers,1.1.1 Ensure a separate partition for containers has been created (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Containers,2.14 Ensure containers are restricted from acquiring new privileges (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Containers base images,4.2 Ensure that containers use only trusted base images (Manual)",
+      "rules": [
+        "DL3026"
+      ]
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker Daemon,1.1.2 Ensure only trusted users are allowed to control Docker daemon (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker Daemon,1.1.3 Ensure auditing is configured for the Docker daemon (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker Daemon,2.1 Run the Docker daemon as a non-root user, if possible (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker Daemon,2.7 Ensure TLS authentication for Docker daemon is configured (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker Daemon User,2.1 Run the Docker daemon as a non-root user, if possible (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker client commands,2.12 Ensure that authorization for Docker client commands is enabled (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker command,5.28 Ensure that Docker commands always make use of the latest version of their image (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker daemon,1.1.3 Ensure auditing is configured for the Docker daemon (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker daemon,2.1 Run the Docker daemon as a non-root user, if possible (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker daemon,2.7 Ensure TLS authentication for Docker daemon is configured (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker daemon auditing,Audit all Docker daemon activities.",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker daemon json,1.1.11 Ensure auditing is configured for Docker files and directories - /etc/docker/daemon.json (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker daemon json,Add the line below to the /etc/audit/audit.rules file: -w /etc/docker/daemon.json -k docker",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker daemon json,Audit /etc/docker/daemon.json, if applicable.",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker files and directories,1.1.5 Ensure auditing is configured for Docker files and directories - /var/lib/docker (Manual) 23",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker files and directories,1.1.9 Ensure auditing is configured for Docker files and directories - docker.sock (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker files and directories,1.1.9 Ensure auditing is configured for Docker files and directories - docker.socket (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker server certificate key file,3.14 Ensure that the Docker server certificate key file permissions are set to 400 (Manual) . 120",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker socket,You should verify that the Docker socket file has permissions of 660 or are configured more restrictively.",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker socket,You should verify that the Docker socket file is owned by root and group owned by docker.",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Docker swarm overlay network,7.3 Ensure that all Docker swarm overlay networks are encrypted (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Hardened Container Host,1.2.1 Ensure the container host has been Hardened (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Host Devices,5.18 Ensure that host devices are not directly exposed to containers (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Host UTS namespace,5.21 Ensure that the host's UTS namespace is not shared (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Host's process namespace,5.16 Ensure that the host's process namespace is not shared (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Incoming traffic,5.14 Ensure that incoming container traffic is bound to a specific host interface (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Live Restore,2.15 Ensure live restore is enabled (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Memory Settings,Verify the memory settings by using the command below: docker inspect --format='{{ .Id }}: Memory={{.HostConfig.Memory}} KernelMemory={{.HostConfig.KernelMemory}} Swap={{.HostConfig.MemorySwap}}' <CONTAINER ID>",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Memory usage,5.11 Ensure that the memory usage for containers is limited (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Memory usage for containers,5.11 Ensure that the memory usage for containers is limited (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Packages,4.11 Ensure only verified packages are installed (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Permissions of TLS CA certificate file,3.10 Ensure that TLS CA certificate file permissions are set to 444 or more restrictively (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Privileged ports,5.8 Ensure privileged ports are not mapped within containers (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "ReadonlyRootfs,5.13 Ensure that the container's root filesystem is mounted as read only (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Root filesystem,5.13 Ensure that the container's root filesystem is mounted as read only (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "SSHd,5.7 Ensure sshd is not run within containers (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "SWARM MODE,5.1 Ensure swarm mode is not Enabled, if not needed (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Secrets,4.10 Ensure secrets are not stored in Dockerfiles (Manual)",
+      "rules": [
+        "DL3064"
+      ]
+    },
+    {
+      "source": "requirements",
+      "difference": "Setuid and Setgid Permissions,4.8 Ensure setuid and setgid permissions are removed (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Setuid and setgid permissions,4.8 Ensure setuid and setgid permissions are removed (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Signed artifacts validated,4.12 Ensure all signed artifacts are validated (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Swarm Mode,5.1 Ensure swarm mode is not Enabled, if not needed (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "TLS CA certificate file,3.10 Ensure that TLS CA certificate file permissions are set to 444 or more restrictively (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "UTS Namespace,5.21 Ensure that the host's UTS namespace is not shared (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "UTS namespace,5.21 Ensure that the host's UTS namespace is not shared (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Ulimits,2.8 Ensure the default ulimit is configured appropriately (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "Update Instructions,4.7 Ensure update instructions are not used alone in Dockerfiles (Manual)",
+      "rules": [
+        "DL3009"
+      ]
+    },
+    {
+      "source": "requirements",
+      "difference": "Update Instructions,You should not use OS package manager update instructions such as apt-get update or yum update either alone or in a single line in any Dockerfiles used to generate images under review.",
+      "rules": [
+        "DL3009"
+      ]
+    },
+    {
+      "source": "requirements",
+      "difference": "Update instructions,4.7 Ensure update instructions are not used alone in Dockerfiles (Manual)",
+      "rules": [
+        "DL3009"
+      ]
+    },
+    {
+      "source": "requirements",
+      "difference": "Userland Proxy,2.16 Ensure Userland Proxy is Disabled (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "auditing,1.1.10 Ensure auditing is configured for Docker files and directories - /etc/default/docker (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "auditing,1.1.17 Ensure auditing is configured for Docker files and directories - /usr/bin/containerd-shim-runc-v2 (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "auditing,1.1.18 Ensure auditing is configured for Docker files and directories - /usr/bin/runc (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "auditing,1.1.3 Ensure auditing is configured for the Docker daemon (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "auditing,1.1.4 Ensure auditing is configured for Docker files and directories - /run/containerd (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "auditing,1.1.5 Ensure auditing is configured for Docker files and directories - /var/lib/docker (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "aufs,2.6 Ensure aufs storage driver is not used (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "authorization for Docker client commands,You should use native Docker authorization plugins or a third party authorization mechanism with the Docker daemon to manage access to Docker client commands.",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "centralized and remote logging,2.13 Ensure centralized and remote logging is configured (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "cgroup Usage,2.10 Ensure the default cgroup usage has been confirmed (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "cgroup Usage,5.25 Ensure that cgroup usage is confirmed (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "cgroup limit,5.29 Ensure that the PIDs cgroup limit is used (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "cgroup usage,5.25 Ensure that cgroup usage is confirmed (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "container,5.32 Ensure that the Docker socket is not mounted inside any containers (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "container,The SSH daemon should not be running within the container.",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "container root filesystem,5.13 Ensure that the container's root filesystem is mounted as read only (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "container root filesystem,The container's root filesystem should be treated as a 'golden image' by using Docker run's --read-only option.",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "containers,2.14 Ensure containers are restricted from acquiring new privileges (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "daemon-wide custom seccomp profile,2.17 Ensure that a daemon-wide custom seccomp profile is applied if appropriate (Manual) . 89",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "daemon.json,3.18 Ensure that daemon.json file permissions are set to 644 or more restrictive (Manual) .. 128",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "daemon.json,If the daemon.json file is present, you should execute the command below: chown root:root /etc/docker/daemon.json",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "default cgroup usage,2.10 Ensure the default cgroup usage has been confirmed (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker bridge,5.30 Ensure that Docker's default bridge \"docker0\" is not used (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker dirs,1.1.5 Ensure auditing is configured for Docker files and directories - /var/lib/docker (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker exec,5.23 Ensure that docker exec commands are not used with the privileged option (Manual) . 213",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker exec,5.24 Ensure that docker exec commands are not used with the user=root option (Manual) . 215",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker exec commands,5.23 Ensure that docker exec commands are not used with the privileged option (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker exec commands,5.23 Ensure that docker exec commands are not used with the privileged option (Manual) . 213",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker files,1.1.4 Ensure auditing is configured for Docker files and directories - /run/containerd (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker files,1.1.4 Ensure auditing is configured for Docker files and directories - /run/containerd (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker files,1.1.5 Ensure auditing is configured for Docker files and directories - /var/lib/docker (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker secrets,7.4 Ensure that Docker's secret management commands are used for managing secrets in a swarm cluster (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker.service file permissions,You should verify that the docker.service file permissions are either set to 644 or to a more restrictive value.",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker.socket file,3.4 Ensure that docker.socket file permissions are set to 644 or more restrictive (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker.socket file permissions,3.4 Ensure that docker.socket file permissions are set to 644 or more restrictive (Automated)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "docker0,5.30 Ensure that Docker's default bridge \"docker0\" is not used (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "host,5.31 Ensure that the host's user namespaces are not shared (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "host devices,5.18 Ensure that host devices are not directly exposed to containers (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "host's UTS namespace,5.21 Ensure that the host's UTS namespace is not shared (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "host's process namespace,5.16 Ensure that the host's process namespace is not shared (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "live restore,2.15 Ensure live restore is enabled (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "management plane traffic,7.9 Ensure that management plane traffic is separated from data plane traffic (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "manager nodes,7.1 Ensure that the minimum number of manager nodes have been created in a swarm (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "memory usage,5.11 Ensure that the memory usage for containers is limited (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "ports,5.9 Ensure that only needed ports are open on the container (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "privileged containers,5.8 Ensure privileged ports are not mapped within containers (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "privileged ports,5.8 Ensure privileged ports are not mapped within containers (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "process namespace,5.16 Ensure that the host's process namespace is not shared (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "root filesystem,5.13 Ensure that the container's root filesystem is mounted as read only (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "sshd,5.7 Ensure sshd is not run within containers (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "swarm services,7.2 Ensure that swarm services are bound to a specific host interface (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "sysconfig,3.21 Ensure that the /etc/sysconfig/docker file permissions are set to 644 or more restrictively (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "user=root,5.24 Ensure that docker exec commands are not used with the user=root option (Manual)",
+      "rules": []
+    },
+    {
+      "source": "requirements",
+      "difference": "userland proxy,2.16 Ensure Userland Proxy is Disabled (Manual)",
+      "rules": []
+    }
+  ]
+}

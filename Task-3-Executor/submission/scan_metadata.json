@@ -1,0 +1,16 @@
+{
+  "hadolint_version": "2.15.1",
+  "unique_contents_scanned": 178527,
+  "files_with_scan_errors": 2548,
+  "archive": "dockerfiles.zip",
+  "selected_rules": [
+    "DL3009",
+    "DL3026",
+    "DL3064"
+  ],
+  "trusted_registries": [
+    "docker.io"
+  ],
+  "files_scanned": 397567,
+  "findings": 147588
+}

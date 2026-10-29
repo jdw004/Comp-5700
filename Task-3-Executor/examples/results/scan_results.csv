@@ -1,0 +1,4 @@
+FilePath,DefaultSeverity,RULEID,COUNT
+web/Dockerfile,error,DL3026,1
+web/Dockerfile,info,DL3009,1
+web/Dockerfile,warning,DL3064,2
