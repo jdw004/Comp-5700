@@ -24,3 +24,8 @@ stored_tokens
 .cache/
 **/outputs/*
 !**/outputs/.gitkeep
+
+# PyInstaller build output
+build/
+dist/
+*.spec

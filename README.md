@@ -83,3 +83,60 @@ python3 -m pytest -q
 Virtual environments, caches, and local `outputs/` execution files are ignored
 by Git. Reviewed Task 1 deliverables are committed separately under `submission/`.
 The `outputs/.gitkeep` file preserves the output directory in a fresh clone.
+
+## Task 4: Repository Organization
+
+### Team
+
+| Name | Banner ID | University email |
+| --- | --- | --- |
+| TODO | TODO | TODO@auburn.edu |
+| TODO | TODO | TODO@auburn.edu |
+| TODO | TODO | TODO@auburn.edu |
+
+**LLM used for Task 1:** [`google/gemma-3-1b-it`](https://huggingface.co/google/gemma-3-1b-it) (Gemma-3-1B, instruction-tuned)
+
+### Files
+
+- [`requirements.txt`](requirements.txt): pinned libraries used for Tasks 1-3, testing, and packaging.
+- [`.github/workflows/tests.yml`](.github/workflows/tests.yml): runs every Task 1, 2, and 3 test case on each push and pull request (including from forks); pushes to `main` also build the binary for Linux, macOS, and Windows. Logs are on the repository's **Actions** tab.
+- [`run_project.py`](run_project.py): end-to-end runner (Task 1 → Task 2 → Task 3), the PyInstaller entry point.
+- [`build_binary.sh`](build_binary.sh): builds `dist/run_project` with PyInstaller.
+
+### Prerequisites
+
+1. **Gemma access:** accept the license at https://huggingface.co/google/gemma-3-1b-it,
+   then run `hf auth login` (or set `HF_TOKEN` in your environment).
+2. **Hadolint 2.15.1** on your `PATH`, or passed with `--hadolint PATH`
+   ([releases](https://github.com/hadolint/hadolint/releases/tag/v2.15.1)).
+3. **`dockerfiles.zip`** from the course page.
+
+### Build the binary in a Python virtual environment
+
+```bash
+python3 -m venv comp5700-venv
+source comp5700-venv/bin/activate
+pip install -r requirements.txt
+./build_binary.sh            # produces dist/run_project
+```
+
+Prebuilt binaries are also attached as artifacts to each successful
+[Tests workflow run](https://github.com/jdw004/Comp-5700/actions/workflows/tests.yml) on `main`.
+
+### Run the five input combinations
+
+Outputs go to `results/<pdf1>__<pdf2>/task1`, `task2`, and `task3`.
+
+```bash
+PDFS=Task-1-Extractor
+ZIP=/path/to/dockerfiles.zip
+./dist/run_project $PDFS/docker-cis-v0.pdf $PDFS/docker-cis-v1.pdf --dockerfiles $ZIP   # Input-1
+./dist/run_project $PDFS/docker-cis-v0.pdf $PDFS/docker-cis-v2.pdf --dockerfiles $ZIP   # Input-2
+./dist/run_project $PDFS/docker-cis-v1.pdf $PDFS/docker-cis-v2.pdf --dockerfiles $ZIP   # Input-3
+./dist/run_project $PDFS/docker-cis-v1.pdf $PDFS/docker-cis-v1.pdf --dockerfiles $ZIP   # Input-4
+./dist/run_project $PDFS/docker-cis-v2.pdf $PDFS/docker-cis-v2.pdf --dockerfiles $ZIP   # Input-5
+```
+
+Without building, the same runner works directly: `python3 run_project.py PDF1 PDF2 --dockerfiles ZIP`.
+Options: `--device cpu|cuda|mps`, `--hadolint PATH`, `--resume` (continue an interrupted
+Task 1 run), and `--reuse-kdes` (skip Task 1 if its YAML files already exist).
