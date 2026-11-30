@@ -204,6 +204,8 @@ ZIP=/path/to/dockerfiles.zip
 ./dist/run_project $PDFS/docker-cis-v2.pdf $PDFS/docker-cis-v2.pdf --dockerfiles $ZIP   # Input-5
 ```
 
+The students involved in this project would like to acknowledge the use of Codex by OpenAI and Claude by Anthropic. The tools aided in code development for the tasks.
+
 Without building, the same runner works directly: `python3 run_project.py PDF1 PDF2 --dockerfiles ZIP`.
 Options: `--device cpu|cuda|mps`, `--hadolint PATH`, `--resume` (continue an interrupted
 Task 1 run), and `--reuse-kdes` (skip Task 1 if its YAML files already exist).
