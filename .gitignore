@@ -1,4 +1,5 @@
 .venv/
+comp5700-venv/
 .tools/
 Task-3-Executor/dockerfiles.zip
 __pycache__/

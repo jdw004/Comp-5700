@@ -123,6 +123,21 @@ pip install -r requirements.txt
 Prebuilt binaries are also attached as artifacts to each successful
 [Tests workflow run](https://github.com/jdw004/Comp-5700/actions/workflows/tests.yml) on `main`.
 
+Download the artifact for your operating system and unzip it. Linux and macOS
+artifacts contain a tar archive that preserves the binary's executable permission.
+From the repository root, extract it into `dist/` before using the commands below:
+
+```bash
+mkdir -p dist
+tar -xzf /path/to/run_project-Linux.tar.gz -C dist
+# On macOS, use run_project-macOS.tar.gz instead.
+./dist/run_project --help
+```
+
+The Windows artifact contains `run_project.exe`; place it in `dist/` and run
+`.\dist\run_project.exe --help` in PowerShell. The documented `comp5700-venv/`
+directory is excluded from Git.
+
 ### Run the five input combinations
 
 Outputs go to `results/<pdf1>__<pdf2>/task1`, `task2`, and `task3`.

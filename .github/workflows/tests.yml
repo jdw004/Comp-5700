@@ -62,7 +62,18 @@ jobs:
         shell: bash
         run: ./dist/run_project --help
 
+      - name: Package binary for download
+        shell: bash
+        run: |
+          mkdir -p dist/artifacts
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            cp dist/run_project.exe dist/artifacts/
+          else
+            tar -czf "dist/artifacts/run_project-${RUNNER_OS}.tar.gz" -C dist run_project
+          fi
+
       - uses: actions/upload-artifact@v4
         with:
           name: run_project-${{ runner.os }}
-          path: dist/run_project*
+          path: dist/artifacts/*
+          if-no-files-found: error
