@@ -90,9 +90,9 @@ The `outputs/.gitkeep` file preserves the output directory in a fresh clone.
 
 | Name | Banner ID | University email |
 | --- | --- | --- |
-| TODO | TODO | TODO@auburn.edu |
+| John Welch | 904297421 | jdw0156@auburn.edu |
 | Jordan Lee | 904211138 | jtl0071@auburn.edu |
-| TODO | TODO | TODO@auburn.edu |
+| Carson Cole | TODO | TODO@auburn.edu |
 
 **LLM used for Task 1:** [`google/gemma-3-1b-it`](https://huggingface.co/google/gemma-3-1b-it) (Gemma-3-1B, instruction-tuned)
 
