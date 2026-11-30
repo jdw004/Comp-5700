@@ -80,9 +80,60 @@ From the repository root or from `Task-1-Extractor/`:
 python3 -m pytest -q
 ```
 
+The suite contains 509 tests: 492 for Task 1, 3 for Task 2, 4 for Task 3,
+and 10 integration tests for the local pull launcher. All 509 passed locally
+on November 30, 2026, including when triggered by the launcher after a pull.
+
 Virtual environments, caches, and local `outputs/` execution files are ignored
 by Git. Reviewed Task 1 deliverables are committed separately under `submission/`.
 The `outputs/.gitkeep` file preserves the output directory in a fresh clone.
+
+### Automatically test after `git pull`
+
+GitHub Actions runs tests on pushes and pull requests. A local `git pull` is
+not a GitHub Actions event, so the project also provides a virtual-environment
+Git launcher. Each contributor or fork owner enables it once in their clone:
+
+```bash
+python3 -m venv comp5700-venv
+source comp5700-venv/bin/activate
+python3 install.py
+deactivate
+source comp5700-venv/bin/activate
+git pull
+```
+
+On Windows PowerShell, use `.\comp5700-venv\Scripts\Activate.ps1` to activate
+and `python install.py` to install. If dependencies are already installed,
+`python install.py --skip-dependencies` installs just the launcher.
+
+Activation and `git pull` must run in the same shell session. If a command
+runner starts a fresh shell for each command, invoke the installed launcher
+directly from the repository root:
+
+```bash
+./comp5700-venv/bin/git pull
+# If your existing environment is named .venv instead:
+./.venv/bin/git pull
+```
+
+On Windows, the direct command is `.\comp5700-venv\Scripts\git.cmd pull`.
+The launcher prints `[git pull] Running the project test suite...` followed by
+pytest results. Seeing only `Already up to date.` means the launcher was not
+used and tests did not run.
+
+While this environment is active, ordinary `git pull` runs the entire pytest
+suite after a successful pull, including fast-forward, merge, rebase, and
+"Already up to date" results. It also works from a subdirectory and with
+`git -C PATH pull`. Test output appears in the terminal; a test failure returns
+a nonzero status and does not undo the pull. Failed pulls, other Git commands,
+and pulls in unrelated repositories retain normal Git behavior.
+
+Setup is required in each clone: cloned repositories cannot automatically
+install local commands. Deactivating the environment restores ordinary `git`
+behavior; the direct launcher command above still works. Invoking the system
+Git binary directly bypasses the launcher. No system Git binary or Git hooks are
+modified. GitHub Actions continues to provide the remote test logs.
 
 ## Task 4: Repository Organization
 
@@ -99,6 +150,7 @@ The `outputs/.gitkeep` file preserves the output directory in a fresh clone.
 ### Files
 
 - [`requirements.txt`](requirements.txt): pinned libraries used for Tasks 1-3, testing, and packaging.
+- [`install.py`](install.py): installs dependencies and enables local tests after `git pull` in the virtual environment.
 - [`.github/workflows/tests.yml`](.github/workflows/tests.yml): runs every Task 1, 2, and 3 test case on each push and pull request (including from forks); pushes to `main` also build the binary for Linux, macOS, and Windows. Logs are on the repository's **Actions** tab.
 - [`run_project.py`](run_project.py): end-to-end runner (Task 1 → Task 2 → Task 3), the PyInstaller entry point.
 - [`build_binary.sh`](build_binary.sh): builds `dist/run_project` with PyInstaller.

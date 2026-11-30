@@ -2,6 +2,7 @@ name: Tests
 
 # Runs every Task 1, 2, and 3 test case whenever code reaches GitHub:
 # pushes to any branch (including forks), pull requests, or a manual run.
+# Local git pull is handled by the venv launcher installed by install.py.
 on:
   push:
   pull_request:
@@ -53,6 +54,9 @@ jobs:
             pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
           fi
           pip install -r requirements.txt
+
+      - name: Verify local pull launcher on this platform
+        run: python -m pytest -q tests/test_pull_tests.py
 
       - name: Build binary
         shell: bash
